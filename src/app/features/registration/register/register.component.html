@@ -1,0 +1,185 @@
+<mat-card class="register-card">
+    <button mat-button color="primary" (click)="backToLogin()">← Back to Login</button>
+  
+    <h2>Create Your Account</h2>
+    <p>Fill in your details to register as a doctor or patient</p>
+  
+    <form [formGroup]="registerForm" (ngSubmit)="createAccount()">
+      <!-- Personal Info -->
+      <div class="grid-3">
+        <mat-form-field appearance="outline">
+          <mat-label>First Name *</mat-label>
+          <input matInput formControlName="firstName" />
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline">
+          <mat-label>Middle Name</mat-label>
+          <input matInput formControlName="middleName" />
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline">
+          <mat-label>Last Name *</mat-label>
+          <input matInput formControlName="lastName" />
+        </mat-form-field>
+      </div>
+  
+      <div class="grid-2">
+        <mat-form-field appearance="outline">
+          <mat-label>Email Address *</mat-label>
+          <input matInput formControlName="email" />
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline">
+          <mat-label>Contact Number *</mat-label>
+          <input matInput formControlName="contactNumber" />
+        </mat-form-field>
+      </div>
+  
+      <div class="grid-2">
+        <mat-form-field appearance="outline">
+          <mat-label>Password *</mat-label>
+          <input matInput type="password" formControlName="password" />
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline">
+          <mat-label>Confirm Password *</mat-label>
+          <input matInput type="password" formControlName="confirmPassword" />
+        </mat-form-field>
+      </div>
+  
+      <div class="grid-3">
+        <mat-form-field appearance="outline">
+          <mat-label>Gender *</mat-label>
+          <mat-select formControlName="gender">
+            <mat-option *ngFor="let g of genders" [value]="g">{{ g }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline">
+          <mat-label>Date of Birth *</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="dob" />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline">
+          <mat-label>City *</mat-label>
+          <input matInput formControlName="city" />
+        </mat-form-field>
+      </div>
+  
+      <!-- Role Selection -->
+      <h4>Select Your Role *</h4>
+      <div class="role-selection">
+        <div
+            class="role-box"
+            [class.selected]="selectedRole === Role.Doctor"
+            (click)="selectRole(Role.Doctor)">
+            <mat-icon>medical_services</mat-icon>
+            <div>
+                <h3>Doctor</h3>
+                <p>Register as a healthcare provider</p>
+            </div>
+        </div>
+  
+        <div
+            class="role-box"
+            [class.selected]="selectedRole === Role.Patient"
+            (click)="selectRole(Role.Patient)">
+            <mat-icon>person</mat-icon>
+            <div>
+                <h3>Patient</h3>
+                <p>Register as a patient</p>
+            </div>
+        </div>
+      </div>
+  
+      <!-- Doctor Form -->
+      <div *ngIf="selectedRole === Role.Doctor" class="role-section">
+        <h4>Doctor Information</h4>
+        <div class="grid-2">
+          <mat-form-field appearance="outline">
+            <mat-label>Years of Experience *</mat-label>
+            <input matInput formControlName="yearsOfExperience" />
+          </mat-form-field>
+  
+          <mat-form-field appearance="outline">
+            <mat-label>Specialization *</mat-label>
+            <mat-select formControlName="specialization">
+              <mat-option *ngFor="let specialization of doctorSpecializations" [value]="specialization.id">{{ specialization.specialization }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        
+        <div class="grid-2">
+            <mat-form-field appearance="outline">
+                <mat-label>Hospital Name *</mat-label>
+                <input matInput formControlName="hospitalName" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Hospital Contact Number *</mat-label>
+                <input matInput formControlName="hospitalContactNumber" />
+              </mat-form-field>
+        </div>
+
+        <div class="full-width">
+            <mat-form-field appearance="outline">
+                <mat-label>Hospital Address *</mat-label>
+                <textarea matInput formControlName="hospitalAddress"></textarea>
+              </mat-form-field>
+        </div>
+      </div>
+  
+      <!-- Patient Form -->
+      <div *ngIf="selectedRole === Role.Patient" class="role-section">
+        <h4>Patient Health Information</h4>
+  
+        <div class="grid-2">
+
+            <mat-form-field appearance="outline">
+                <mat-label>Height (cm) *</mat-label>
+                <input matInput formControlName="height" />
+              </mat-form-field>
+      
+              <mat-form-field appearance="outline">
+                <mat-label>Weight (kg) *</mat-label>
+                <input matInput formControlName="weight" />
+              </mat-form-field>
+        </div>
+
+        <div class="grid-2">
+            <mat-form-field appearance="outline">
+                <mat-label>Blood Group *</mat-label>
+                <mat-select formControlName="bloodGroup">
+                  <mat-option *ngFor="let bg of bloodGroups" [value]="bg">{{ bg }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Emergency Contact Number *</mat-label>
+                <input matInput formControlName="emergencyContactNumber" />
+              </mat-form-field>
+        </div>
+  
+        <div class="addictions">
+            <h4>Addictions</h4>
+            <mat-slide-toggle formControlName="alcoholAddiction">Alcohol Addiction</mat-slide-toggle>
+            <mat-slide-toggle formControlName="tobaccoAddiction">Tobacco Addiction</mat-slide-toggle>
+            <mat-slide-toggle formControlName="otherAddiction">Other Addiction</mat-slide-toggle>
+          </div>
+      </div>
+  
+      <button
+        mat-flat-button
+        color="primary"
+        class="submit-btn"
+        type="submit"
+        [disabled]="loading"
+        (click)="createAccount()"
+      >
+        {{ loading ? 'Creating...' : 'Create Account' }}
+      </button>
+    </form>
+  </mat-card>
+  

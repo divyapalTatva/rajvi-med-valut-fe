@@ -1,0 +1,94 @@
+<div class="login-container">
+    <div class="left-section">
+      <div class="intro">
+        <span class="badge">Healthcare Portal</span>
+        <h1>Welcome to <br /><span class="highlight">MedVault</span></h1>
+        <p>
+          Access your health information securely. Connect with healthcare providers
+          and manage your medical records in one place.
+        </p>
+  
+        <div class="features">
+          <div class="feature">
+            <mat-icon>security</mat-icon>
+            <div>
+              <strong>Secure</strong>
+              <p>HIPAA Compliant</p>
+            </div>
+          </div>
+          <div class="feature">
+            <mat-icon>sync</mat-icon>
+            <div>
+              <strong>Connected</strong>
+              <p>24/7 Access</p>
+            </div>
+          </div>
+          <div class="feature">
+            <mat-icon>favorite</mat-icon>
+            <div>
+              <strong>Reliable</strong>
+              <p>Always Available</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <mat-card class="login-card">
+      <h2>Sign In</h2>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input matInput placeholder="you@example.com" formControlName="email" />
+          <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+            Invalid email
+          </mat-error>
+        </mat-form-field>
+  
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+          />
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+            Password is required
+          </mat-error>
+        </mat-form-field>
+  
+        <a class="forgot-password" href="#">Forgot password?</a>
+  
+        <button
+          mat-raised-button
+          color="primary"
+          class="full-width"
+          [disabled]="loading"
+          type="submit"
+        >
+          <mat-spinner *ngIf="loading" diameter="20"></mat-spinner>
+          <span *ngIf="!loading">Sign In</span>
+        </button>
+  
+        <div class="divider">
+          <span>OR</span>
+        </div>
+  
+        <button mat-stroked-button color="primary" class="full-width" (click)="createNewAccount()">
+          Create New Account
+        </button>
+      </form>
+      <p class="terms">
+        By continuing, you agree to our
+        <a href="#">Terms of Service</a> and
+        <a href="#">Privacy Policy</a>.
+      </p>
+    </mat-card>
+  </div>
+  
